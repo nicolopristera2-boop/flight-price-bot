@@ -1,32 +1,49 @@
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 import serpapi
 from notion_client import Client
 import requests
+# Quanti giorni nel futuro vuoi cercare? (es. 30 giorni da oggi)
+GIORNI_ANDATA = 14
+# Quanti giorni dura il viaggio? (es. 7 giorni di permanenza)
+DURATA_VIAGGIO = 7
 
-# ==========================================
-# CONFIGURAZIONE - PERSONALIZZA QUESTA PARTE
-# ==========================================
-# Definisci le tratte che vuoi monitorare.
-# Ogni dizionario rappresenta una tratta.
+# Calcolo automatico delle date
+data_andata = (datetime.now() + timedelta(days=GIORNI_ANDATA)).strftime("%Y-%m-%d")
+data_ritorno = (datetime.now() + timedelta(days=GIORNI_ANDATA + DURATA_VIAGGIO)).strftime("%Y-%m-%d")
 TRATTE_DA_MONITORARE = [
     {
-        "nome": "Roma-Milano",
-        "departure_id": "FCO",  # Codice IATA aeroporto di partenza
-        "arrival_id": "LIN",    # Codice IATA aeroporto di arrivo
-        "outbound_date": "2026-12-15",  # Data di andata (AAAA-MM-GG)
-        "return_date": "2026-12-18",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "nome": "Milano-Roma",
+        "departure_id": "LIN",  # Codice IATA aeroporto di partenza
+        "arrival_id": "FCO",    # Codice IATA aeroporto di arrivo
+        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
+        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
         "currency": "EUR"
     },
-    # Puoi aggiungere altre tratte qui, separate da una virgola
-    # {
-    #     "nome": "Milano-Londra",
-    #     "departure_id": "MXP",
-    #     "arrival_id": "LHR",
-    #     "outbound_date": "2026-12-20",
-    #     "return_date": "2026-12-27",
-    #     "currency": "EUR"
-    # },
+    {
+        "nome": "Milano-Bratislava",
+        "departure_id": "MXP",  # Codice IATA aeroporto di partenza
+        "arrival_id": "BTS",    # Codice IATA aeroporto di arrivo
+        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
+        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "currency": "EUR"
+    },
+    {
+        "nome": "Bratilava-kosice",
+        "departure_id": "BTS",  # Codice IATA aeroporto di partenza
+        "arrival_id": "KSC",    # Codice IATA aeroporto di arrivo
+        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
+        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "currency": "EUR"
+    },
+   {
+        "nome": "Roma-Kosice",
+        "departure_id": "FCO",  # Codice IATA aeroporto di partenza
+        "arrival_id": "KSC",    # Codice IATA aeroporto di arrivo
+        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
+        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "currency": "EUR"
+    },
 ]
 
 # Recupera le chiavi API dalle variabili d'ambiente (impostate su GitHub Secrets)
