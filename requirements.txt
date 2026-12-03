@@ -1,0 +1,3 @@
+serpapi
+notion-client
+requests
