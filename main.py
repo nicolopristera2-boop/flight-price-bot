@@ -16,32 +16,32 @@ TRATTE_DA_MONITORARE = [
         "nome": "Milano-Roma",
         "departure_id": "LIN",  # Codice IATA aeroporto di partenza
         "arrival_id": "FCO",    # Codice IATA aeroporto di arrivo
-        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
-        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "outbound_date": data_andata,  # Data di andata (AAAA-MM-GG)
+        "return_date": data_ritorno,    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
         "currency": "EUR"
     },
     {
         "nome": "Milano-Bratislava",
         "departure_id": "MXP",  # Codice IATA aeroporto di partenza
         "arrival_id": "BTS",    # Codice IATA aeroporto di arrivo
-        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
-        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "outbound_date": data_andata,  # Data di andata (AAAA-MM-GG)
+        "return_date": data_ritorno,    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
         "currency": "EUR"
     },
     {
         "nome": "Bratilava-kosice",
         "departure_id": "BTS",  # Codice IATA aeroporto di partenza
         "arrival_id": "KSC",    # Codice IATA aeroporto di arrivo
-        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
-        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "outbound_date": data_andata,  # Data di andata (AAAA-MM-GG)
+        "return_date": data_ritorno,    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
         "currency": "EUR"
     },
    {
         "nome": "Roma-Kosice",
         "departure_id": "FCO",  # Codice IATA aeroporto di partenza
         "arrival_id": "KSC",    # Codice IATA aeroporto di arrivo
-        "outbound_date": "data_andata",  # Data di andata (AAAA-MM-GG)
-        "return_date": "data_ritorno",    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
+        "outbound_date": data_andata,  # Data di andata (AAAA-MM-GG)
+        "return_date": data_ritorno,    # Data di ritorno (AAAA-MM-GG), rimuovi se solo andata
         "currency": "EUR"
     },
 ]
